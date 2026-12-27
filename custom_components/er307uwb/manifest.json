@@ -1,12 +1,14 @@
 {
   "domain": "er307uwb",
   "name": "FitDays ER307UWB Smart Tape Measure",
-  "codeowners": [],
+  "codeowners": ["@lilfire"],
   "config_flow": true,
   "dependencies": [],
+  "documentation": "https://github.com/lilfire/ha-er307uwb",
   "integration_type": "hub",
   "iot_class": "local_push",
+  "issue_tracker": "https://github.com/lilfire/ha-er307uwb/issues",
   "requirements": [],
-  "version": "0.2.0",
+  "version": "0.2.1",
   "zeroconf": ["_er307bridge._tcp.local."]
 }
