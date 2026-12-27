@@ -1,0 +1,12 @@
+{
+  "entity": {
+    "sensor": {
+      "live_length": { "default": "mdi:tape-measure" },
+      "last_measurement": { "default": "mdi:tape-measure" },
+      "session": {
+        "default": "mdi:human-male-height",
+        "state": { "active": "mdi:human-male-height-variant", "done": "mdi:check-circle" }
+      }
+    }
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "zeroconf_confirm": {
+        "description": "Legge til {name} på {host}? Home Assistant pares automatisk med broen."
+      },
+      "user": {
+        "description": "Skriv inn adressen til maskinen som kjører er307-bridge.",
+        "data": { "host": "Vert", "port": "Port" }
+      },
+      "reauth_confirm": {
+        "description": "Broen på {host} godtar ikke lenger Home Assistant. Slett ~/.config/er307-bridge/state.json på den maskinen, start broen på nytt og send inn for å pare igjen."
+      }
+    },
+    "error": {
+      "cannot_connect": "Fikk ikke kontakt med broen.",
+      "already_paired": "Broen er allerede paret med en annen Home Assistant. Slett ~/.config/er307-bridge/state.json på bro-maskinen og start den på nytt for å pare igjen."
+    },
+    "abort": {
+      "already_configured": "Denne broen er allerede satt opp.",
+      "cannot_connect": "Fikk ikke kontakt med broen.",
+      "reauth_successful": "Paret på nytt."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Måleøkt",
+        "data": {
+          "parts": "Kroppsdeler i målerekkefølge",
+          "session_timeout_min": "Start ny økt etter inaktivitet",
+          "auto_stable": "Lagre også når lengden holdes i ro",
+          "stable_seconds": "Sekunder lengden må holdes i ro",
+          "min_length_cm": "Minste lengde",
+          "min_change_cm": "Minste endring mellom målinger"
+        },
+        "data_description": {
+          "parts": "Måles i rekkefølgen som vises. Hver Confirm på målebåndet lagrer verdien på gjeldende kroppsdel og går videre til neste.",
+          "session_timeout_min": "Vekkes målebåndet etter så lang tid, begynner økten på første kroppsdel igjen.",
+          "auto_stable": "Av: bare Confirm-knappen på målebåndet lagrer en måling."
+        }
+      }
+    },
+    "error": { "no_parts": "Velg minst én kroppsdel." }
+  },
+  "selector": {
+    "part": {
+      "options": {
+        "neck": "Nakke",
+        "shoulders": "Skuldre",
+        "chest": "Bryst",
+        "waist": "Midje",
+        "hips": "Hofte",
+        "left_upper_arm": "Venstre overarm",
+        "left_forearm": "Venstre underarm",
+        "right_upper_arm": "Høyre overarm",
+        "right_forearm": "Høyre underarm",
+        "left_thigh": "Venstre lår",
+        "left_calf": "Venstre legg",
+        "right_thigh": "Høyre lår",
+        "right_calf": "Høyre legg"
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "connected": { "name": "Tilkoblet" },
+      "bridge_connected": { "name": "Bro tilkoblet" }
+    },
+    "button": {
+      "skip": { "name": "Hopp over kroppsdel" },
+      "restart": { "name": "Start økt på nytt" }
+    },
+    "select": {
+      "current_part": {
+        "name": "Mål nå",
+        "state": {
+          "neck": "Nakke",
+          "shoulders": "Skuldre",
+          "chest": "Bryst",
+          "waist": "Midje",
+          "hips": "Hofte",
+          "left_upper_arm": "Venstre overarm",
+          "left_forearm": "Venstre underarm",
+          "right_upper_arm": "Høyre overarm",
+          "right_forearm": "Høyre underarm",
+          "left_thigh": "Venstre lår",
+          "left_calf": "Venstre legg",
+          "right_thigh": "Høyre lår",
+          "right_calf": "Høyre legg"
+        }
+      }
+    },
+    "sensor": {
+      "neck": { "name": "Nakke" },
+      "shoulders": { "name": "Skuldre" },
+      "chest": { "name": "Bryst" },
+      "waist": { "name": "Midje" },
+      "hips": { "name": "Hofte" },
+      "left_upper_arm": { "name": "Venstre overarm" },
+      "left_forearm": { "name": "Venstre underarm" },
+      "right_upper_arm": { "name": "Høyre overarm" },
+      "right_forearm": { "name": "Høyre underarm" },
+      "left_thigh": { "name": "Venstre lår" },
+      "left_calf": { "name": "Venstre legg" },
+      "right_thigh": { "name": "Høyre lår" },
+      "right_calf": { "name": "Høyre legg" },
+      "last_measurement": { "name": "Siste måling" },
+      "live_length": { "name": "Live-lengde" },
+      "session": {
+        "name": "Økt",
+        "state": { "idle": "Hvile", "active": "Måler", "done": "Ferdig" }
+      }
+    }
+  }
+}

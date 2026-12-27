@@ -1,0 +1,117 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "zeroconf_confirm": {
+        "description": "Add {name} at {host}? Home Assistant pairs with the bridge automatically."
+      },
+      "user": {
+        "description": "Enter the address of the computer running er307-bridge.",
+        "data": { "host": "Host", "port": "Port" }
+      },
+      "reauth_confirm": {
+        "description": "The bridge at {host} no longer accepts Home Assistant. Delete ~/.config/er307-bridge/state.json on that computer, restart the bridge, then submit to pair again."
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not connect to the bridge.",
+      "already_paired": "The bridge is already paired with another Home Assistant. Delete ~/.config/er307-bridge/state.json on the bridge computer and restart it to pair again."
+    },
+    "abort": {
+      "already_configured": "This bridge is already configured.",
+      "cannot_connect": "Could not connect to the bridge.",
+      "reauth_successful": "Paired again."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Measuring session",
+        "data": {
+          "parts": "Body parts, in measuring order",
+          "session_timeout_min": "Start a new session after inactivity",
+          "auto_stable": "Also record when the length is held still",
+          "stable_seconds": "Seconds the length must be still",
+          "min_length_cm": "Minimum length",
+          "min_change_cm": "Minimum change between measurements"
+        },
+        "data_description": {
+          "parts": "Measured in the order shown. Each Confirm on the tape stores the value on the current part and moves to the next.",
+          "session_timeout_min": "Waking the tape after this long starts from the first part again.",
+          "auto_stable": "Off: only the Confirm button on the tape records a measurement."
+        }
+      }
+    },
+    "error": { "no_parts": "Choose at least one body part." }
+  },
+  "selector": {
+    "part": {
+      "options": {
+        "neck": "Neck",
+        "shoulders": "Shoulders",
+        "chest": "Chest",
+        "waist": "Waist",
+        "hips": "Hips",
+        "left_upper_arm": "Left upper arm",
+        "left_forearm": "Left forearm",
+        "right_upper_arm": "Right upper arm",
+        "right_forearm": "Right forearm",
+        "left_thigh": "Left thigh",
+        "left_calf": "Left calf",
+        "right_thigh": "Right thigh",
+        "right_calf": "Right calf"
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "connected": { "name": "Connected" },
+      "bridge_connected": { "name": "Bridge connected" }
+    },
+    "button": {
+      "skip": { "name": "Skip body part" },
+      "restart": { "name": "Restart session" }
+    },
+    "select": {
+      "current_part": {
+        "name": "Measure now",
+        "state": {
+          "neck": "Neck",
+          "shoulders": "Shoulders",
+          "chest": "Chest",
+          "waist": "Waist",
+          "hips": "Hips",
+          "left_upper_arm": "Left upper arm",
+          "left_forearm": "Left forearm",
+          "right_upper_arm": "Right upper arm",
+          "right_forearm": "Right forearm",
+          "left_thigh": "Left thigh",
+          "left_calf": "Left calf",
+          "right_thigh": "Right thigh",
+          "right_calf": "Right calf"
+        }
+      }
+    },
+    "sensor": {
+      "neck": { "name": "Neck" },
+      "shoulders": { "name": "Shoulders" },
+      "chest": { "name": "Chest" },
+      "waist": { "name": "Waist" },
+      "hips": { "name": "Hips" },
+      "left_upper_arm": { "name": "Left upper arm" },
+      "left_forearm": { "name": "Left forearm" },
+      "right_upper_arm": { "name": "Right upper arm" },
+      "right_forearm": { "name": "Right forearm" },
+      "left_thigh": { "name": "Left thigh" },
+      "left_calf": { "name": "Left calf" },
+      "right_thigh": { "name": "Right thigh" },
+      "right_calf": { "name": "Right calf" },
+      "last_measurement": { "name": "Last measurement" },
+      "live_length": { "name": "Live length" },
+      "session": {
+        "name": "Session",
+        "state": { "idle": "Idle", "active": "Measuring", "done": "Done" }
+      }
+    }
+  }
+}
