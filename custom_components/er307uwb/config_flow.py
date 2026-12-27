@@ -8,7 +8,12 @@ from typing import Any
 
 import voluptuous as vol
 
-from homeassistant.config_entries import ConfigFlow, ConfigFlowResult, OptionsFlow
+from homeassistant.config_entries import (
+    ConfigFlow,
+    ConfigFlowResult,
+    OptionsFlow,
+    OptionsFlowWithReload,
+)
 from homeassistant.const import CONF_HOST, CONF_PORT
 from homeassistant.core import callback
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
@@ -169,7 +174,9 @@ class ER307ConfigFlow(ConfigFlow, domain=DOMAIN):
         return ER307OptionsFlow()
 
 
-class ER307OptionsFlow(OptionsFlow):
+class ER307OptionsFlow(OptionsFlowWithReload):
+    """Options; the entry is reloaded when they change."""
+
     async def async_step_init(
         self, user_input: dict[str, Any] | None = None
     ) -> ConfigFlowResult:

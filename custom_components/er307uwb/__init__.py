@@ -16,16 +16,9 @@ type ER307ConfigEntry = ConfigEntry[ER307Hub]
 async def async_setup_entry(hass: HomeAssistant, entry: ER307ConfigEntry) -> bool:
     hub = ER307Hub(hass, entry)
     entry.runtime_data = hub
+    hub.async_register_bridge()  # the tapes link to this device, so it must exist first
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
     await hub.async_start()
-    options_snapshot = dict(entry.options)
-
-    async def _on_update(hass: HomeAssistant, updated: ER307ConfigEntry) -> None:
-        # entry.data changes (new tape seen) must not reload; options changes do.
-        if dict(updated.options) != options_snapshot:
-            await hass.config_entries.async_reload(updated.entry_id)
-
-    entry.async_on_unload(entry.add_update_listener(_on_update))
     return True
 
 

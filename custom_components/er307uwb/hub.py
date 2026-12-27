@@ -74,6 +74,7 @@ class ER307Hub:
         self.parts: list[str] = list(opts.get(CONF_PARTS) or DEFAULT_PARTS)
         self.session_timeout_s = float(opts.get(CONF_SESSION_TIMEOUT, DEFAULT_SESSION_TIMEOUT)) * 60
         self.bridge_connected = False
+        self.bridge_device_id: str | None = None
         self.tapes: dict[str, Tape] = {}
         for address, name in entry.data.get("tapes", {}).items():
             self._make_tape(address, name)
@@ -101,14 +102,19 @@ class ER307Hub:
         async_dispatcher_send(self.hass, self.signal_tape(tape.address))
 
     # -------------------------------------------------------------- lifecycle
-    async def async_start(self) -> None:
-        dr.async_get(self.hass).async_get_or_create(
+    @callback
+    def async_register_bridge(self) -> None:
+        """Create the bridge device. Must run before the tape entities are added."""
+        device = dr.async_get(self.hass).async_get_or_create(
             config_entry_id=self.entry.entry_id,
             identifiers={(DOMAIN, self.bridge_id)},
             name=self.entry.title,
             manufacturer="er307-bridge",
             model="Bluetooth bridge agent",
         )
+        self.bridge_device_id = device.id
+
+    async def async_start(self) -> None:
         self.entry.async_create_background_task(
             self.hass, self.client.run(), f"{DOMAIN} bridge {self.entry.title}"
         )
@@ -185,7 +191,9 @@ class ER307Hub:
         tape.seq += 1
         tape.last = Recorded(tape.seq, part, length_cm, source, dt_util.utcnow())
         _LOGGER.debug("%s: %.2f cm -> %s", tape.address, length_cm, part)
-        device = dr.async_get(self.hass).async_get_device(identifiers={(DOMAIN, tape.address)})
+        device = dr.async_get(self.hass).async_get_device_by_identifier(
+            (DOMAIN, tape.address), self.entry.entry_id
+        )
         self.hass.bus.async_fire(
             EVENT_MEASUREMENT,
             {

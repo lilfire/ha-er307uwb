@@ -9,7 +9,7 @@ and stores each measurement in its own sensor.
 > The bridge is not part of this repository yet, and the integration does not
 > work without it.
 >
-> Requires Home Assistant **2025.3.0** or newer.
+> Requires Home Assistant **2026.8.0** or newer.
 
 ## Installation
 

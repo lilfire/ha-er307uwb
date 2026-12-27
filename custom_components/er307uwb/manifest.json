@@ -9,6 +9,6 @@
   "iot_class": "local_push",
   "issue_tracker": "https://github.com/lilfire/ha-er307uwb/issues",
   "requirements": [],
-  "version": "0.2.1",
+  "version": "0.2.2",
   "zeroconf": ["_er307bridge._tcp.local."]
 }

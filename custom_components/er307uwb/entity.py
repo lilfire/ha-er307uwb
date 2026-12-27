@@ -28,7 +28,7 @@ class ER307Entity(Entity):
             name=tape.name,
             manufacturer="Welland",
             model="ER307UWB",
-            via_device=(DOMAIN, hub.bridge_id),
+            via_device_id=hub.bridge_device_id,
         )
 
     async def async_added_to_hass(self) -> None:
